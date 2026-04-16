@@ -43,7 +43,8 @@ func AuthMiddleware() gin.HandlerFunc {
 		}
 
 		// Add user ID to context
-		c.Set("user_id", claims["user_id"])
+		userID := uint(claims["user_id"].(float64))
+		c.Set("user_id", userID)
 		c.Next()
 	}
 }

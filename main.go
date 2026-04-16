@@ -36,6 +36,11 @@ func main() {
 		// Category routes
 		protected.GET("/categories", handlers.GetCategories)
 		protected.POST("/categories", handlers.AddCategory)
+
+		// favorite
+		protected.PUT("/books/:id/favorites", handlers.AddToFavorites)
+		protected.DELETE("/books/:id/favorites", handlers.RemoveFromFavorites)
+		protected.GET("/books/favorites", handlers.GetFavoriteBooks)
 	}
 
 	r.Run(":8080")
